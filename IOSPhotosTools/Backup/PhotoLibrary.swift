@@ -20,10 +20,12 @@ enum PhotoLibrary {
         }
     }
 
-    /// Every photo and video in the library, newest first. Only `LibrarySnapshot` and the scan for
-    /// imports list it.
+    /// Every photo and video in the library, newest first. Copies in shared albums are left out:
+    /// they aren't the user's own, so they're not backed up, cleaned up or put in trip albums.
+    /// Only `LibrarySnapshot` and the scan for imports list it.
     static func fetchAllAssets() -> PHFetchResult<PHAsset> {
         let options = PHFetchOptions()
+        options.includeAssetSourceTypes = [.typeUserLibrary, .typeiTunesSynced]
         options.includeAllBurstAssets = true
         options.includeHiddenAssets = true
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
